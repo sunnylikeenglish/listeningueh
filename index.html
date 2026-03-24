@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Listening Practice PRO</title>
+
+<style>
+body{font-family:Arial;background:#f3f3f3;padding:20px;}
+.container{background:white;padding:25px;border-radius:10px;max-width:900px;margin:auto;}
+.blank{width:120px;padding:6px;margin:3px;border:1px solid #ccc;border-radius:5px;}
+.correct{border:2px solid green;background:#eaffea;}
+.wrong{border:2px solid red;background:#ffecec;}
+button{padding:10px 15px;margin:5px;border:none;border-radius:5px;background:#4CAF50;color:white;}
+iframe{width:100%;height:80px;border:none;}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>🎧 Listening Practice PRO</h2>
+
+<select onchange="loadLesson(this.value)">
+<option value="0">Lesson 1</option>
+<option value="1">Lesson 2</option>
+<option value="2">Lesson 3</option>
+<option value="3">Lesson 4</option>
+<option value="4">Lesson 5</option>
+</select>
+
+<br><br>
+
+<iframe id="audio"></iframe>
+
+<h3>Exercise</h3>
+<div id="exercise"></div>
+
+<br>
+
+<button onclick="generate()">Create Exercise</button>
+<button onclick="check()">Check Answers</button>
+<button onclick="showWrong()">Review Wrong Words</button>
+
+<h3 id="score"></h3>
+
+</div>
+
+<script>
+
+let currentLesson = 0;
+
+const lessons = [
+
+{
+audio:"https://drive.google.com/file/d/1-8oGtT0TsMM9C-hwmkss2-VjD0_Xswnp/preview",
+transcript:`Starting a small business can be both exciting and challenging, especially for people who are new to the world of entrepreneurship. Before opening a business, it's important to understand your customers and what they really need. Many new owners make the mistake of focusing only on their product, but forget to research the market. A successful business usually begins with a clear problem it can solve and a group of people willing to pay for that solution.
+
+Another key idea is planning. A good business plan doesn't need to be complicated but it should include your goals, your budget and your strategy for attracting customers. When you know how much money you need and how you will spend it, you can avoid many financial problems later on. Planning also helps you stay organized when unexpected situations happen, such as changes in prices or new competition.
+
+Communication is also essential. Whether you are selling online or in a physical store, customers want clear information and friendly service. If something goes wrong, they expect you to respond quickly and honestly. Good communication builds trust, and trust leads to long-term success and stronger customer relationships.
+
+Finally, remember that every business needs time to grow. You won't become successful overnight, so stay patient and flexible. Listen to feedback, watch your competitors, and keep improving your products or services. If you learn from your mistakes and continue to adapt, you will have a better chance of building a stable and successful business that can grow for many years.`,
+fixed:["challenging","customers","successful","complicated","budget","organized","physical","honestly","feedback","adapt"]
+},
+
+{
+audio:"https://drive.google.com/file/d/1RjhXJlscxcYPecTwAczEfrKSUh-S9-MS/preview",
+transcript:`In today’s competitive market, customer service has become one of the most important parts of running a successful business. Many companies offer similar products, so what often makes a customer choose one brand over another is the quality of the service they receive. Good customer service does not only mean solving problems; it also means creating a positive experience from the moment a customer first contacts the company.
+
+To build strong customer service, businesses need to train their staff carefully. Employees should be able to listen actively, speak politely, and understand the needs of different customers. When customers feel respected, they are more likely to return and recommend the business to others. On the other hand, poor communication or slow responses can quickly damage a company’s reputation.
+
+Another key factor is transparency. Customers want honest information about prices, delivery times, and product details. If mistakes happen, companies should apologize clearly and offer a fair solution. This helps build trust, which is essential for long-term success.
+
+Brand reputation also depends on online interactions. Many customers share their opinions on social media or review websites. Businesses should monitor these platforms and respond professionally, especially when dealing with negative comments. A calm and helpful response can show other customers that the business takes responsibility.
+
+In the end, companies that invest in customer service often see better results. They create loyal customers, receive positive reviews and stand out from their competitors. A strong reputation can take years to build, but it can help a business grow steadily and confidently in the future.`,
+fixed:["similar","experience","actively","communication","transparency","fair","monitor","responsibility","reviews","steadily"]
+},
+
+{
+audio:"https://drive.google.com/file/d/1m338s1LwHBhh16LLawFdN_WNxJYsaucB/preview",
+transcript:`Effective teamwork is one of the key elements that help a business operate smoothly and achieve long-term success. In many companies, employees work on different tasks, but they still need to communicate clearly and support one another. When team members share information on time and understand each other’s responsibilities, they can avoid confusion and complete their work more efficiently.
+
+Good internal communication also creates a more positive working environment. Employees who feel comfortable asking questions or sharing ideas are often more motivated and confident. This not only improves work performance but also helps build trust among team members. On the other hand, misunderstandings or lack of communication can lead to delays, mistakes, and unnecessary stress.
+
+Another important part of teamwork is collaboration. Successful teams listen to different opinions, discuss possible solutions, and make decisions together. Even when disagreements happen, respectful communication helps everyone stay focused on finding the best result. Many businesses also use digital tools such as messaging apps or project platforms to keep everyone updated, especially when working remotely.
+
+Leadership also plays a major role. A good leader guides the team, gives clear instructions, and ensures that every member knows their role. Leaders who encourage feedback and recognize employees’ efforts often create stronger and more productive teams.
+
+In the end, companies that invest in teamwork and communication usually perform better. They solve problems faster, deliver higher-quality work, and create a workplace where employees feel valued.`,
+fixed:["success","support","efficiently","sharing","delays","collaboration","focused","remotely","feedback","valued"]
+},
+
+{
+audio:"https://drive.google.com/file/d/1o8GP-GzDZUqNckMriss5f-Yc2MWjC4JL/preview",
+transcript:`In many organizations, effective communication plays an important role in daily operations and long-term success. Employees need to exchange information clearly in order to coordinate tasks, solve problems, and make important decisions.
+
+One common challenge is information overload. Staff often receive large numbers of emails, messages, and reports, making it difficult to identify what is truly important. This approach helps reduce confusion and improves overall accuracy.
+
+Meetings are another area where communication quality matters. Effective meetings usually have a clear agenda, defined roles, and specific outcomes. When participants understand the purpose of a meeting, they are more likely to stay focused and contribute actively.
+
+Feedback is also essential for improvement. Constructive feedback should be given clearly and respectfully. This helps build trust and encourages professional development.
+
+Finally, communication should continue after decisions are made. Follow-up messages help clarify responsibilities and ensure progress. Employees are more confident and more willing to take responsibility.
+
+Overall, businesses experience better teamwork, higher productivity, and more consistent performance.`,
+fixed:["tasks","identify","accuracy","agenda","actively","constructive","development","clarify","willing","productivity"]
+},
+
+{
+audio:"https://drive.google.com/file/d/17IIS-NNdLxPZt0Wi4t4tBWOUwI2NeQve/preview",
+transcript:`Employee motivation is a key factor that influences productivity and overall business performance. When employees feel motivated, they are more likely to work actively, take responsibility, and contribute positively to their teams.
+
+Employees want their efforts to be noticed and creative. This improves morale and effort. Reward systems help employees feel their work is valued.
+
+Workers expect training and career opportunities. Without such opportunities, motivation may gradually loss.
+
+Managers who listen and respond clarification can prevent issues.
+
+Motivation is closely related to work-life balance. Companies can support this by offering flexible schedule.
+
+Motivated employees achieve more consistent results. Motivation should be treated as a strategic quality.`,
+fixed:["actively","creative","valued","career","loss","clarification","related","schedule","results","quality"]
+}
+
+];
+
+function randomPick(arr,n){
+return [...arr].sort(()=>0.5-Math.random()).slice(0,n);
+}
+
+function loadLesson(index){
+currentLesson=index;
+document.getElementById("audio").src=lessons[index].audio;
+generate();
+}
+
+function generate(){
+
+let text=lessons[currentLesson].transcript;
+
+let fixed=randomPick(lessons[currentLesson].fixed,5);
+
+let allWords=text.toLowerCase().replace(/[^a-zA-Z\s]/g,"").split(/\s+/);
+let unique=[...new Set(allWords)].filter(w=>w.length>4 && !fixed.includes(w));
+
+let randomWords=randomPick(unique,5);
+
+let blanks=[...fixed,...randomWords];
+
+let words=text.split(" ");
+let html="";
+let count=0;
+
+for(let w of words){
+let clean=w.replace(/[^a-zA-Z]/g,"").toLowerCase();
+
+if(blanks.includes(clean) && count<10){
+html+=`<input class="blank" data-answer="${clean}"> `;
+count++;
+}else{
+html+=w+" ";
+}
+}
+
+document.getElementById("exercise").innerHTML=html;
+document.getElementById("score").innerText="";
+}
+
+function check(){
+
+let inputs=document.querySelectorAll(".blank");
+let correct=0;
+
+let key="wrong_"+currentLesson;
+let wrongWords=JSON.parse(localStorage.getItem(key))||[];
+
+inputs.forEach(inp=>{
+inp.classList.remove("correct","wrong");
+
+let ans=inp.dataset.answer;
+let user=inp.value.trim().toLowerCase();
+
+if(user===ans){
+inp.classList.add("correct");
+correct++;
+}else{
+inp.classList.add("wrong");
+inp.value=ans;
+
+if(!wrongWords.includes(ans)){
+wrongWords.push(ans);
+}
+}
+});
+
+localStorage.setItem(key,JSON.stringify(wrongWords));
+
+let percent=Math.round(correct/inputs.length*100);
+document.getElementById("score").innerText=`Score: ${correct}/${inputs.length} (${percent}%)`;
+}
+
+function showWrong(){
+let key="wrong_"+currentLesson;
+let wrongWords=JSON.parse(localStorage.getItem(key))||[];
+
+if(wrongWords.length===0){
+alert("No wrong words 🎉");
+}else{
+alert(wrongWords.join(", "));
+}
+}
+
+window.onload=()=>loadLesson(0);
+
+</script>
+
+</body>
+</html>
